@@ -13,6 +13,10 @@ export interface BlogPostMeta {
    * do "Continue lendo".
    */
   realizado?: string
+  /** Imagem do cartão na listagem do blog (ex.: foto do professor parceiro). */
+  cardImage?: string
+  /** Legenda abaixo da imagem do cartão (também usada como alt). */
+  cardImageLabel?: string
 }
 
 export const blogPosts: BlogPostMeta[] = [
@@ -28,6 +32,8 @@ export const blogPosts: BlogPostMeta[] = [
     readMinutes: 4,
     category: 'Parcerias',
     tags: ['professor parceiro', 'J.G. Franklin', 'professor nativo', 'encontro online', 'conversação'],
+    cardImage: '/images/parceiros/jg-franklin.webp',
+    cardImageLabel: 'J.G. Franklin',
   },
   {
     slug: 'cherrytop-business-meal',

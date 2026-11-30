@@ -23,6 +23,8 @@ interface BlogCard {
   isPartner: boolean
   partnerName?: string
   partnerLogo?: string
+  cardImage?: string
+  cardImageLabel?: string
   /** evento já realizado: vai pro fim da lista */
   realizado?: boolean
 }
@@ -39,6 +41,8 @@ const allCards: BlogCard[] = (
     category: p.category,
     isPartner: false,
     realizado: Boolean(p.realizado),
+    cardImage: p.cardImage,
+    cardImageLabel: p.cardImageLabel,
   })),
   ...partnerPosts.map((p) => ({
     slug: p.slug,
@@ -238,6 +242,23 @@ export default function BlogIndexPage() {
                       <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-silver">
                         via {p.partnerName}
                       </span>
+                    </div>
+                  )}
+
+                  {!p.isPartner && p.cardImage && (
+                    <div className="order-1 sm:order-2 shrink-0 sm:self-center flex sm:flex-col items-center gap-2.5">
+                      <Image
+                        src={p.cardImage}
+                        alt={p.cardImageLabel ?? p.title}
+                        width={160}
+                        height={160}
+                        className="w-20 h-20 sm:w-40 sm:h-40 rounded-2xl object-cover shadow-md"
+                      />
+                      {p.cardImageLabel && (
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-silver">
+                          {p.cardImageLabel}
+                        </span>
+                      )}
                     </div>
                   )}
                 </Link>
