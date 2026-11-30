@@ -26,7 +26,6 @@ import { useImersoesSeparadas } from '@/lib/useImersoes'
    2026-10-31.md, §9). Dados e datas em lib/imersoes.ts; atual × encerrada é
    calculado no navegador. Nada de "10× mais rápido" nem "vagas limitadas". */
 
-const FORM_URL = 'https://forms.gle/E4dV7dhEwASzVE4m6'
 const INTERESSE_URL = 'https://crm.englishtalktime.com.br/lp/cherrytop'
 const CHERRY_URL = 'https://cherrytop.com.br'
 
@@ -260,7 +259,7 @@ export default function Imersoes() {
           {sep && sep.atuais.length === 0 && (
             <p className="text-center text-ink-muted max-w-xl mx-auto">
               Nenhuma turma aberta no momento. Deixe seu interesse no{' '}
-              <a href={FORM_URL} target="_blank" rel="noopener noreferrer" className="text-brand-red underline">
+              <a href={INTERESSE_URL} target="_blank" rel="noopener noreferrer" className="text-brand-red underline">
                 formulário
               </a>{' '}
               ou acompanhe direto no site da Cherry Top.
