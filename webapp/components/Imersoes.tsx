@@ -27,6 +27,7 @@ import { useImersoesSeparadas } from '@/lib/useImersoes'
    calculado no navegador. Nada de "10× mais rápido" nem "vagas limitadas". */
 
 const FORM_URL = 'https://forms.gle/E4dV7dhEwASzVE4m6'
+const INTERESSE_URL = 'https://crm.englishtalktime.com.br/lp/cherrytop'
 const CHERRY_URL = 'https://cherrytop.com.br'
 
 const galeriaEua: string[] = [
@@ -243,7 +244,7 @@ export default function Imersoes() {
                           <ArrowRight className="w-4 h-4" />
                         </Link>
                         <a
-                          href={FORM_URL}
+                          href={INTERESSE_URL}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-surface-line text-ink-soft font-semibold text-sm hover:border-brand-red/40 transition-all"
