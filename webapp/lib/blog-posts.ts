@@ -21,6 +21,21 @@ export interface BlogPostMeta {
 
 export const blogPosts: BlogPostMeta[] = [
   {
+    slug: 'iep-talks-conversacao-ingles-engenharia',
+    title:
+      'IEP Talks: conversação em inglês com foco em engenharia, todo sábado no Instituto de Engenharia do Paraná',
+    description:
+      'O IEP Talks é o encontro presencial de conversação em inglês do ETT, promovido pelo Instituto de Engenharia do Paraná: todo sábado, das 10h às 12h, no IEP (Rua Emiliano Perneta, 174, Curitiba), com leitura guiada, vocabulário técnico e discussão. Gratuito, sem cadastro e aberto a qualquer nível.',
+    excerpt:
+      'Todo sábado de manhã, o Instituto de Engenharia do Paraná vira uma sala de conversação em inglês com temas de engenharia: leitura guiada, vocabulário técnico e discussão em pequenos grupos. Gratuito, sem cadastro e aberto a qualquer pessoa.',
+    date: '2026-12-01',
+    readMinutes: 4,
+    category: 'Parcerias',
+    tags: ['IEP Talks', 'IEP', 'Curitiba', 'inglês técnico', 'engenharia', 'conversação'],
+    cardImage: '/images/logoiep.jpg',
+    cardImageLabel: 'IEP',
+  },
+  {
     slug: 'professor-parceiro-jg-franklin',
     title:
       'J.G. Franklin, professor nativo norte-americano, é o novo parceiro do ETT — com encontro aos sábados de manhã',
