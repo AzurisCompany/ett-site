@@ -65,6 +65,14 @@ imagem"** (Web Share API com a arte anexada, só onde o navegador compartilha ar
 anexada). No computador, esperar o cartão da prévia antes de enviar. Se algum iPhone abrir o WhatsApp sem a
 arte, pedir print + modelo do aparelho.
 
+## Adendo — baseline do Search Console e 2 redirecionamentos
+
+Export do GSC (02/09–01/12) em `novoConteudo/seo/` (fora do git, `.gitignore`): **209 cliques, 4.467
+impressões**, cliques por mês 53 → 63 → 86; `/conversacao/` CTR 2,65% (pos 8,1), `/online/` 17 cliques;
+"grupo de conversação em ingles" 27 impr e 0 clique. Comparar em ~03/01/2027. Os dados mostraram o 404
+(`/blog/praticar-ingles-curitiba-gratis/`, slug antigo) e o `www.` servindo o site em 200: os dois viraram
+301 no `.htaccess`.
+
 ## Pendências
 
 - 🟡 **3 arquivos da Cherry Top untracked** em `novoConteudo/parceiros/` (`cherrytop-lp-miolo.fonte.html`,
@@ -72,8 +80,7 @@ arte, pedir print + modelo do aparelho.
   Ficaram **fora de todos os commits** desta sessão (exclusão temporária no `.git/info/exclude`, sempre
   desfeita). Alessandro ainda não decidiu; pode ser da outra pessoa.
 - 🟡 Search Console (Alessandro): **Validar correção** na linha do noindex; **solicitar indexação** de
-  `/aula-de-conversacao-em-ingles/`, `/conversacao/`, `/online/` e do post novo; mandar print/export das
-  **consultas** (baseline do plano — ainda não veio).
+  `/aula-de-conversacao-em-ingles/`, `/conversacao/`, `/online/` e do post novo; export das consultas ✅ recebido.
 - 🟡 Conferir os eventos novos no GA (Relatórios → Engajamento → Eventos) depois de ~24 h.
 - 🔴 SSL de `englishtalktime.com` e `.lat` continua sem resposta (~6 meses).
 - 🟢 Indicação semanal do parceiro: 10 itens da janela do RSS são Vídeo/Story/Song; elegível pela URL

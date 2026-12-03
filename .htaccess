@@ -8,6 +8,12 @@ ErrorDocument 404 /404.html
 # redirecionamento continuam no app como reserva, caso o servidor ignore este arquivo.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # www → domínio sem www (03/12/2026): o www servia o site inteiro em 200 e o Search Console
+  # listava as páginas duplicadas (o canonical já apontava pro domínio sem www).
+  RewriteCond %{HTTP_HOST} ^www\.englishtalktime\.com\.br$ [NC]
+  RewriteRule ^(.*)$ https://englishtalktime.com.br/$1 [R=301,L]
+  # Endereço antigo do post de Curitiba (sem o "em"), que o Search Console acusou como 404.
+  RewriteRule ^blog/praticar-ingles-curitiba-gratis/?$ /blog/praticar-ingles-em-curitiba-gratis/ [R=301,L]
   # /planos/ não tem índice (dava 403): a comparação dos planos vive na home.
   RewriteRule ^planos/?$ /#precos [R=301,L,NE]
   # Teste grátis "Quero conhecer" removido em 09/11/2026 e fundido na ativação.

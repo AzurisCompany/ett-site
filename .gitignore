@@ -56,3 +56,6 @@ novoConteudo/juridico/
 # Contratos e termos de parceria (dados pessoais de parceiros, minutas) — a raiz do repo
 # é servida pelo Hostinger: NUNCA comitar, senão vira URL pública
 contratos/
+
+# Exports do Search Console (03/12/2026): a raiz do repo é pública.
+novoConteudo/seo/
