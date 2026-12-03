@@ -51,6 +51,7 @@ function buildLinks(locale: Locale) {
         { label: m.whereToPractice.conversation, href: '/conversacao/' },
         { label: m.whereToPractice.curitiba, href: '/curitiba/' },
         { label: m.whereToPractice.online, href: '/online/' },
+        { label: 'Aula de conversação', href: '/aula-de-conversacao-em-ingles/' },
         { label: m.whereToPractice.agendaFull, href: '/agenda/' },
       ],
     },

@@ -86,6 +86,12 @@ export default function ProximoPasso({ className = '' }: { className?: string })
             )
           })}
         </ol>
+        <p className="text-center text-ink-muted mt-8">
+          Quer comparar encontro, aula com professor e ativação?{' '}
+          <Link href="/aula-de-conversacao-em-ingles/" className="font-semibold text-brand-red hover:underline">
+            Veja os formatos de aula de conversação
+          </Link>
+        </p>
       </div>
     </section>
   )
