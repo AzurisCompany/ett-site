@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "partner:feed": "node scripts/partner-feed.mjs",
+    "kit:blog": "node scripts/kits/build_blog_kit.mjs",
     "partner:feed:json": "node scripts/partner-feed.mjs --json"
   },
   "dependencies": {

@@ -22,10 +22,14 @@ Template: `novoConteudo/_template-kit/`. Artes: `webapp/scripts/kits/`.
 > ⚠️ A pasta `divulgacao/` **da raiz do repo** é cópia de build e é apagada a cada
 > `./deploy.sh`. Arquivo novo vai sempre aqui, em `webapp/public/divulgacao/`.
 
+**Kits de post do blog (`blog-<slug>/`)** são gerados por `npm run kit:blog -- <slug>`
+(em `webapp/`): não editar à mão. Sem `email.html` por padrão.
+
 ## Kits
 
 | Pasta | O quê | Publicado |
 |---|---|---|
+| `blog-grupo-de-conversacao-em-ingles-para-iniciante/` | Post do blog sobre o primeiro encontro de conversação (com o Daily). Gerado por `kit:blog` | 2026-12-03 |
 | `cherrytop-business-meal/` | Atividade online **da Cherry Top** (ETT divulga): sábado 01/08/2026, 12h–13h, gratuito. Entrada pelo grupo de WhatsApp. Kit completo + e-mail | 2026-07-27 |
 | `convitesegunda20h/` | Encontro online de conversação, toda segunda 20h (sala: `ett-speak.vercel.app`). Kit completo: 5 artes + textos + e-mail | 2026-07-26 · kit em 2026-07-27 |
 

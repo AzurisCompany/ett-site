@@ -8,6 +8,48 @@ Gatilho: **"cria o kit de divulgação do [X]"**.
 
 ---
 
+## ⭐ Kit de post do blog — regra desde 03/12/2026
+
+**Todo post novo do blog ganha um kit** em `/divulgacao/blog-<slug-do-post>/`, com imagens, textos
+e links de compartilhamento. E **todo post do blog público tem os botões de compartilhar**
+(no topo e no fim, via `BlogLayout`) — os mesmos links que estão no kit.
+
+É feito por gerador, não à mão:
+
+```bash
+cd webapp
+npm run kit:blog -- <slug-do-post>   # 1ª vez: cria scripts/kits/blog/<slug>.mjs (esqueleto) e para
+# preencher os TODO do arquivo (chamada da arte, subtítulo, telas, 5 textos com {URL})
+npm run kit:blog -- <slug-do-post>   # 2ª vez: gera o kit
+```
+
+O que o comando faz (`webapp/scripts/kits/build_blog_kit.mjs`):
+
+| Saída | Detalhe |
+|---|---|
+| `public/divulgacao/blog-<slug>/assets/` | as 5 artes canônicas (§4.1) + `banner.webp`, em HTML/CSS fotografado no Chromium: logo negativa, selo "Blog ETT", chamada, subtítulo, até 2 telas (`arte.imagens`) e rodapé. Wide = texto à esquerda e telas à direita; quadrado/4:5/story = coluna, as telas ocupam o que sobra |
+| `public/divulgacao/blog-<slug>/index.html` | página do kit, `noindex`, no formato do modelo do DSSBR: **01 Imagens → 02 Textos para redes → 03 Links** (compartilhar no WhatsApp/LinkedIn/X/Facebook/Telegram, copiar link, links extras de `links`) |
+| `public/divulgacao/blog-<slug>/textos.md` | os 5 blocos + a lista de links de compartilhamento |
+| cartão no hub `public/divulgacao/index.html` | inserido em primeiro, só se ainda não existir |
+
+Regras do gerador:
+
+- `{URL}` nos textos vira o link do post **com UTM da rede** (`utm_source=<rede>`, `utm_medium=social`,
+  `utm_campaign=blog-<slug>`). O mesmo esquema está em `webapp/lib/compartilhar.ts` (botões do blog):
+  mudou um, muda o outro.
+- O script **recusa** gerar com `TODO` na configuração e **recusa** texto do X acima de 280 caracteres
+  (URL conta 23).
+- Rodar de novo é seguro: regrava artes, página e textos; o cartão do hub não duplica.
+- Não editar o `index.html` do kit à mão — mudar a configuração e rodar de novo.
+- Olhar as 5 artes antes do deploy (§7). Chamada longa demais estoura o 1:1: encurtar a `chamada`.
+- Sem e-mail por padrão. Se o post virar campanha de e-mail, fazer o `email.html` à parte (§6).
+- Modelo preenchido: `webapp/scripts/kits/blog/grupo-de-conversacao-em-ingles-para-iniciante.mjs`.
+
+Ordem no fluxo de um post novo: post (`lib/blog-posts.ts` + `app/blog/<slug>/page.tsx`) → kit
+(`npm run kit:blog`) → build → olhar artes → `./deploy.sh` (que agora para se o GitHub estiver à frente).
+
+---
+
 ## 0. O que é um kit
 
 Uma página compartilhável em `/divulgacao/{slug}/` que reúne **artes prontas por rede

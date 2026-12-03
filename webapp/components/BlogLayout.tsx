@@ -6,6 +6,7 @@ import Footer from '@/components/Footer'
 import { type BlogPostMeta, getRelatedPosts } from '@/lib/blog-posts'
 import ProximasDatas from '@/components/blog/ProximasDatas'
 import ProximoPasso from '@/components/encontros/ProximoPasso'
+import CompartilharPost from '@/components/blog/CompartilharPost'
 
 const SITE_URL = 'https://englishtalktime.com.br'
 /* Captura oficial: formulário do próprio site (RD Station). */
@@ -89,6 +90,7 @@ export default function BlogLayout({ post, children }: BlogLayoutProps) {
                   className="mt-8 w-full h-auto rounded-2xl border border-surface-line shadow-md"
                 />
               )}
+              <CompartilharPost slug={post.slug} titulo={post.title} className="mt-6" />
               {post.realizado && (
                 <p
                   role="note"
@@ -106,6 +108,9 @@ export default function BlogLayout({ post, children }: BlogLayoutProps) {
         <article className="bg-surface-alt border-y border-surface-line">
           <div className="container mx-auto px-4 py-12 md:py-16">
             <div className="max-w-3xl mx-auto prose-blog">{children}</div>
+            <div className="max-w-3xl mx-auto mt-10 pt-6 border-t border-surface-line">
+              <CompartilharPost slug={post.slug} titulo={post.title} />
+            </div>
           </div>
         </article>
 
