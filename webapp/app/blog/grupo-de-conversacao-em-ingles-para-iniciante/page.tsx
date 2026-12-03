@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import BlogLayout from '@/components/BlogLayout'
 import { getBlogPost } from '@/lib/blog-posts'
 import { DESAFIO_WHATSAPP } from '@/lib/desafio'
@@ -7,12 +8,17 @@ import { DESAFIO_WHATSAPP } from '@/lib/desafio'
 /* Etapa 3 do plano de SEO com foco em conversação (PLANO-SEO-CONVERSACAO-2026-12-03.md).
    Fatos do encontro conferidos em app/online/page.tsx e app/conversacao/page.tsx
    (sala do ETT Speak no navegador, nome e e-mail na entrada, 1h30, as 4 etapas);
+   Daily conferido em lib/ferramentas-paginas.ts + telas enviadas pelo Alessandro (03/12/2026);
+   demo pública em DAILY_DEMO;
    ferramentas citadas só as "disponivel" de lib/ferramentas.ts. Sem promessa de resultado. */
 
 const SLUG = 'grupo-de-conversacao-em-ingles-para-iniciante'
 const SITE_URL = 'https://englishtalktime.com.br'
 const ORG_ID = `${SITE_URL}/#organization`
 const post = getBlogPost(SLUG)!
+/* Versão demo do Daily, aberta, indicada pelo Alessandro em 03/12/2026. */
+const DAILY_DEMO = 'https://ett-daily.vercel.app/'
+const OG_IMAGE = '/images/blog/primeiro-encontro-og.jpg'
 
 export const metadata: Metadata = {
   title: `${post.title} | Blog ETT`,
@@ -35,7 +41,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/blog/${SLUG}/`,
     publishedTime: `${post.date}T09:00:00-03:00`,
     authors: ['DSSBR & GUBigData IA'],
-    images: [{ url: '/images/og-ett-2026.png', width: 1200, height: 630, alt: post.title }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: post.title }],
   },
 }
 
@@ -97,8 +103,8 @@ const jsonLd = {
       url: `${SITE_URL}/blog/${SLUG}/`,
       inLanguage: 'pt-BR',
       keywords: 'grupo de conversação em inglês, iniciante, primeiro encontro, conversação em inglês online',
-      image: `${SITE_URL}/images/og-ett-2026.png`,
-      wordCount: 1100,
+      image: `${SITE_URL}${OG_IMAGE}`,
+      wordCount: 1500,
       articleSection: post.category,
     },
     {
@@ -178,6 +184,94 @@ export default function Post() {
           </li>
         </ol>
 
+        <h2>Ensaie antes com o Daily, a ferramenta de fala do ETT</h2>
+        <p>
+          A melhor forma de chegar tranquilo no primeiro encontro é já ter respondido, em voz alta, as
+          perguntas que vão aparecer lá. É isso que o <Link href="/ferramentas/daily/">Daily</Link> faz. Ele é
+          a versão digital do planner de prática do ETT e traz os cartões <strong lang="en">“Tell me
+          about…”</strong>: 16 temas de conversa, 8 pessoais e 8 profissionais, do tipo que surge no warm-up
+          e no tema do dia.
+        </p>
+        <figure className="my-8">
+          <Image
+            src="/images/blog/daily-tell-me-about.webp"
+            alt="Tela do Daily com os cartões Tell Me About: trilha Personal (Tell me your name and a hobby you love, Tell me about your weekend, Tell me about where you live…) e trilha Professional (Tell me your role and what you do, Tell me about your last project…), de 1 a 21 minutos"
+            width={912}
+            height={1247}
+            className="w-full max-w-xl mx-auto h-auto rounded-2xl border border-surface-line shadow-md"
+          />
+          <figcaption className="text-center text-sm text-ink-muted mt-3">
+            Os cartões “Tell me about…” do Daily: trilha pessoal e trilha profissional, com o tempo de fala
+            crescendo de 1 a 21 minutos.
+          </figcaption>
+        </figure>
+        <p>Cada cartão funciona como um ensaio guiado:</p>
+        <ul>
+          <li>
+            <strong>Uma pergunta e um tempo.</strong> <em lang="en">“Tell me your name and a hobby you
+            love”</em> em 1 minuto; <em lang="en">“Walk me through your responsibilities”</em> em 2. O tempo
+            vai aumentando de um cartão pro outro.
+          </li>
+          <li>
+            <strong>Abertura e pontos principais.</strong> O cartão divide a resposta em começo e
+            desenvolvimento, com o tempo sugerido pra cada parte.
+          </li>
+          <li>
+            <strong>Word Bank.</strong> Antes de falar, você anota até 6 palavras-chave que quer usar.
+          </li>
+          <li>
+            <strong>Start Talk.</strong> Você aperta o botão, fala até o cronômetro acabar e o app transcreve o
+            que você disse, pra você reler e ouvir de novo.
+          </li>
+        </ul>
+        <figure className="my-8">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5">
+            <Image
+              src="/images/blog/daily-cartao-pessoal.webp"
+              alt="Cartão 01 da trilha pessoal do Daily: Tell me your name and a hobby you love, 1 minuto, com abertura, pontos principais, botão Start Talk e Word Bank"
+              width={651}
+              height={1202}
+              className="w-full h-auto rounded-2xl border border-surface-line shadow-md"
+            />
+            <Image
+              src="/images/blog/daily-cartao-profissional.webp"
+              alt="Cartão 03 da trilha profissional do Daily: Walk me through your responsibilities, 2 minutos, com abertura, pontos principais, botão Start Talk e Word Bank"
+              width={651}
+              height={1224}
+              className="w-full h-auto rounded-2xl border border-surface-line shadow-md"
+            />
+          </div>
+          <figcaption className="text-center text-sm text-ink-muted mt-3">
+            Um cartão da trilha pessoal e um da profissional: pergunta, tempo, Word Bank e o botão pra falar.
+          </figcaption>
+        </figure>
+        <p>
+          <strong>Sugestão pro primeiro encontro:</strong> faça os cartões 01 e 02 da trilha pessoal (nome,
+          hobby e fim de semana, 1 minuto cada). É praticamente o que você vai responder no warm-up. Se usa
+          inglês no trabalho, faça também o 01 da profissional: <em lang="en">“Tell me your role and what you
+          do.”</em>
+        </p>
+        <p>
+          Não precisa criar conta: o que você grava fica salvo no próprio aparelho. Funciona no celular, e a
+          interface é em inglês.
+        </p>
+        <p className="flex flex-col sm:flex-row gap-3">
+          <a
+            href={DAILY_DEMO}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-red-deep !text-white font-bold text-sm !no-underline hover:bg-brand-red-deep/90 transition-all"
+          >
+            Testar o Daily agora
+          </a>
+          <Link
+            href="/ferramentas/daily/"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-surface-line !text-ink font-semibold text-sm !no-underline hover:border-brand-red/40 transition-all"
+          >
+            Ver tudo o que o Daily faz
+          </Link>
+        </p>
+
         <h2>E se eu travar? Frases pra ganhar tempo</h2>
         <p>
           Travar faz parte. A diferença entre quem trava e fica em silêncio e quem trava e continua é ter
@@ -219,11 +313,9 @@ export default function Post() {
           curtas e usando as frases acima, e ir preparando o terreno entre um encontro e outro.
         </p>
         <p>
-          Duas ferramentas do ETT Player ajudam nisso. O{' '}
-          <Link href="/ferramentas/level-check/">Level Check</Link> estima o seu nível a partir de uma lista
-          de cerca de 3.000 palavras frequentes e mostra o que falta. O{' '}
-          <Link href="/ferramentas/daily/">Daily</Link> tem cartões de conversa e pitch cronometrado: você
-          responde falando e o app transcreve, um bom ensaio antes da segunda-feira.
+          Além dos cartões do Daily, o{' '}
+          <Link href="/ferramentas/level-check/">Level Check</Link> ajuda: ele estima o seu nível a partir de
+          uma lista de cerca de 3.000 palavras frequentes e mostra o que falta.
         </p>
 
         <h2>Depois do primeiro encontro</h2>
@@ -236,7 +328,7 @@ export default function Post() {
           <a href={DESAFIO_WHATSAPP} target="_blank" rel="noopener noreferrer">
             Desafio de 7 dias
           </a>{' '}
-          é gratuito: uma ferramenta do ETT Player por dia, uns 15 minutos, com o Miguel acompanhando pelo
+          é gratuito: uma ferramenta do ETT Player por dia (o Daily é uma delas), uns 15 minutos, com o Miguel acompanhando pelo
           WhatsApp. E se estiver em dúvida entre continuar no grupo, ter aula com um professor ou praticar com
           um plano, a gente comparou os formatos em{' '}
           <Link href="/aula-de-conversacao-em-ingles/">aula de conversação em inglês</Link>.

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { ArrowLeft, ArrowRight, Calendar, Clock, Tag } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -78,6 +79,16 @@ export default function BlogLayout({ post, children }: BlogLayoutProps) {
                 {post.title}
               </h1>
               <p className="text-ink-soft text-lg leading-relaxed">{post.description}</p>
+              {post.heroImage && (
+                <Image
+                  src={post.heroImage}
+                  alt={post.heroImageAlt ?? post.title}
+                  width={1600}
+                  height={800}
+                  priority
+                  className="mt-8 w-full h-auto rounded-2xl border border-surface-line shadow-md"
+                />
+              )}
               {post.realizado && (
                 <p
                   role="note"

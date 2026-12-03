@@ -17,6 +17,9 @@ export interface BlogPostMeta {
   cardImage?: string
   /** Legenda abaixo da imagem do cartão (também usada como alt). */
   cardImageLabel?: string
+  /** Imagem de topo do post (2:1, ex.: 1600×800 webp), logo abaixo do título. */
+  heroImage?: string
+  heroImageAlt?: string
 }
 
 export const blogPosts: BlogPostMeta[] = [
@@ -24,13 +27,17 @@ export const blogPosts: BlogPostMeta[] = [
     slug: 'grupo-de-conversacao-em-ingles-para-iniciante',
     title: 'Grupo de Conversação em Inglês para Iniciante: Como É o Primeiro Encontro',
     description:
-      'Vai entrar num grupo de conversação em inglês pela primeira vez? Veja o que precisa antes, como o encontro funciona do começo ao fim, frases pra quando travar e o que fazer depois. Online, gratuito e em grupos de 3 a 8 pessoas.',
+      'Vai entrar num grupo de conversação em inglês pela primeira vez? Veja o que precisa antes, como o encontro funciona, como ensaiar as perguntas com o Daily do ETT e frases pra quando travar. Online, gratuito e em grupos de 3 a 8 pessoas.',
     excerpt:
       'O medo do primeiro encontro costuma ser maior que o encontro. Aqui está, passo a passo, o que acontece numa conversação em grupo do ETT, o que levar e as frases que salvam quando a palavra some.',
     date: '2026-12-03',
     readMinutes: 6,
     category: 'Conversação',
-    tags: ['grupo de conversação', 'iniciante', 'primeiro encontro', 'conversação em inglês online'],
+    tags: ['grupo de conversação', 'iniciante', 'primeiro encontro', 'conversação em inglês online', 'Daily'],
+    cardImage: '/images/blog/primeiro-encontro-card.webp',
+    heroImage: '/images/blog/primeiro-encontro-topo.webp',
+    heroImageAlt:
+      'English Talk Time: seu primeiro encontro de conversação em inglês. Ensaie antes com o Daily do ETT, com cartões de conversa como "Tell me your name and a hobby you love".',
   },
   {
     slug: 'iep-talks-conversacao-ingles-engenharia',
