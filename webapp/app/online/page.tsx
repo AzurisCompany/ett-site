@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import ProximoPasso from '@/components/encontros/ProximoPasso'
 import AvisoPausa from '@/components/encontros/AvisoPausa'
 import ProximosOnline from '@/components/encontros/ProximosOnline'
 import { SPEAK_URL } from '@/components/encontros/speak'
@@ -28,9 +29,9 @@ const FORM_URL = '/#inscricao'
 
 export const metadata: Metadata = {
   title:
-    'Conversação em Inglês Online Grátis — Toda Segunda às 20h | English Talk Time',
+    'Conversação em Inglês Online Grátis, Toda Segunda às 20h | English Talk Time',
   description:
-    'Encontro de conversação em inglês online e gratuito, toda segunda das 20h às 21h30, na sala do ETT Speak, direto no navegador. Aberto a qualquer pessoa, sem cadastro e sem pagar.',
+    'Encontro de conversação em inglês online e gratuito, toda segunda das 20h às 21h30, em grupos de 3 a 8 pessoas, direto no navegador. De qualquer lugar do Brasil, sem cadastro e sem pagar.',
   keywords: [
     'praticar inglês online',
     'praticar inglês online grátis',
@@ -421,6 +422,7 @@ export default function OnlinePage() {
             </div>
           </div>
         </section>
+        <ProximoPasso />
       </main>
 
       <Footer />

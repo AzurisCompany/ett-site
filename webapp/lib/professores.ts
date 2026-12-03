@@ -60,6 +60,8 @@ export type Professor = {
   fotoOg: string
   /** Uma linha, pro cartão da listagem. */
   chamada: string
+  /** Complemento do título da página (SEO): o que a pessoa busca no Google. */
+  tituloSeo?: string
   origem: string
   cidade: string
   experiencia: string
@@ -84,6 +86,7 @@ export const professores: Professor[] = [
     fotoOg: '/images/parceiros/jg-franklin.jpg',
     chamada:
       'Norte-americano, ator e professor de inglês há 18 anos. Conversação, pronúncia e as nuances do inglês nativo.',
+    tituloSeo: 'Professor Nativo de Conversação em Inglês',
     origem: 'Nascido em Tacoma, Washington (EUA)',
     cidade: 'Belo Horizonte, MG',
     experiencia: '18 anos ensinando inglês',

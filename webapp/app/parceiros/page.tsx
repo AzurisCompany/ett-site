@@ -11,9 +11,9 @@ import { categorias, parceiros } from '@/lib/parceiros'
    + escolas e instituições (lib/parceiros.ts). Nada escrito à mão aqui. */
 
 export const metadata: Metadata = {
-  title: 'Parceiros — professores e escolas | English Talk Time',
+  title: 'Professores de Inglês Parceiros: Conversação e Aulas | English Talk Time',
   description:
-    'Professores, escolas e instituições que fazem parte do English Talk Time: quem conduz os encontros de conversação e quem oferece cursos, imersões e conteúdo.',
+    'Professores de inglês que conduzem encontros de conversação com o ETT e dão aulas de conversação nas condições deles, e as escolas e instituições parceiras que oferecem cursos, imersões e conteúdo.',
   alternates: { canonical: '/parceiros/' },
   openGraph: {
     type: 'website',

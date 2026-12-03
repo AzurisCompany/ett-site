@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import ProximoPasso from '@/components/encontros/ProximoPasso'
 import { professores, getProfessor } from '@/lib/professores'
 
 /* Perfil de um professor parceiro. Dados em lib/professores.ts (só o que é
@@ -33,7 +34,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!p) return {}
   const url = `${SITE_URL}/parceiros/${p.slug}/`
   return {
-    title: `${p.nome} — Professor parceiro | English Talk Time`,
+    title: p.tituloSeo
+      ? `${p.nome}: ${p.tituloSeo} | English Talk Time`
+      : `${p.nome} — Professor parceiro | English Talk Time`,
     description: p.chamada,
     alternates: { canonical: `/parceiros/${p.slug}/` },
     openGraph: {
@@ -274,6 +277,8 @@ export default function Page({ params }: { params: { slug: string } }) {
           )}
         </div>
       </section>
+
+      <ProximoPasso />
 
       <Footer />
     </main>

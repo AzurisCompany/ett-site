@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import ProximoPasso from '@/components/encontros/ProximoPasso'
 import AvisoPausa from '@/components/encontros/AvisoPausa'
 import { SPEAK_URL } from '@/components/encontros/speak'
 import { ferramentasDisponiveis } from '@/lib/ferramentas'
@@ -26,9 +27,9 @@ const FORM_URL = '/#inscricao'
 
 export const metadata: Metadata = {
   title:
-    'Grupo de Conversação em Inglês — Treino de Fala com Ferramentas de Apoio | ETT',
+    'Grupo de Conversação em Inglês Online e Gratuito | English Talk Time',
   description:
-    'Encontros de conversação em inglês gratuitos e abertos a qualquer pessoa: online toda segunda às 20h, na sala do ETT Speak, e presencial aos sábados em Curitiba (IEP Talks). Sem cadastro.',
+    'Pratique conversação em inglês em grupos de 3 a 8 pessoas: online toda segunda às 20h, gratuito e sem cadastro, e presencial aos sábados em Curitiba (IEP Talks). Depois, o Desafio de 7 dias e a prática com plano.',
   keywords: [
     'grupo de conversação em inglês',
     'conversação em inglês',
@@ -40,6 +41,8 @@ export const metadata: Metadata = {
     'destravar inglês',
     'praticar inglês com IA',
     'conversação em inglês grátis',
+    'conversação em inglês online',
+    'grupo de conversação em inglês online',
   ],
   alternates: { canonical: '/conversacao/' },
   openGraph: {
@@ -480,6 +483,7 @@ export default function ConversacaoPage() {
             </div>
           </div>
         </section>
+        <ProximoPasso />
       </main>
 
       <Footer />

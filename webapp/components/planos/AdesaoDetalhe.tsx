@@ -106,7 +106,7 @@ const jornada = [
 ]
 
 /* Do FAQ de cobrança, só o que importa pra quem está decidindo a ativação. */
-const perguntas = faqCobranca.filter((f) =>
+export const perguntas = faqCobranca.filter((f) =>
   /vira mensalidade|usar as ferramentas|desistir|encontros|nota fiscal/i.test(f.pergunta)
 )
 

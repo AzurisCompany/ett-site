@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { type BlogPostMeta, getRelatedPosts } from '@/lib/blog-posts'
 import ProximasDatas from '@/components/blog/ProximasDatas'
+import ProximoPasso from '@/components/encontros/ProximoPasso'
 
 const SITE_URL = 'https://englishtalktime.com.br'
 /* Captura oficial: formulário do próprio site (RD Station). */
@@ -104,7 +105,7 @@ export default function BlogLayout({ post, children }: BlogLayoutProps) {
               <div className="absolute inset-0 bg-gradient-to-br from-brand-red/8 to-brand-silver/8 pointer-events-none" />
               <div className="relative">
                 <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest border border-brand-red/30 text-brand-red bg-brand-red/5 mb-4">
-                  Próximo passo
+                  Encontros gratuitos
                 </span>
                 <h2 className="text-2xl md:text-3xl font-bold text-ink mb-3 leading-tight">
                   Venha para um encontro de conversação do ETT
@@ -133,6 +134,8 @@ export default function BlogLayout({ post, children }: BlogLayoutProps) {
             </div>
           </div>
         </section>
+
+        <ProximoPasso className="bg-surface-alt" />
 
         {/* RELATED */}
         {related.length > 0 && (

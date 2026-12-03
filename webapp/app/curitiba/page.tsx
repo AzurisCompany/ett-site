@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import ProximoPasso from '@/components/encontros/ProximoPasso'
 import AvisoPausa from '@/components/encontros/AvisoPausa'
 import { CONTATO_IEP_TALKS, IEP_ENDERECO, IEP_MAPA } from '@/lib/agenda-events'
 
@@ -470,6 +471,7 @@ export default function CuritibaPage() {
             </div>
           </div>
         </section>
+        <ProximoPasso />
       </main>
 
       <Footer />
