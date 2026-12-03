@@ -11,7 +11,6 @@ import {
   MapPin,
   MessageCircle,
   Navigation,
-  PartyPopper,
   UserCheck,
   Users,
   Video,
@@ -22,7 +21,6 @@ import {
   IEP_ENDERECO,
   IEP_MAPA,
   REINICIO,
-  anuncioReinicioAtivo,
   eventosFuturos,
   type AgendaEvent,
 } from '@/lib/agenda-events'
@@ -51,14 +49,12 @@ export default function Agenda() {
    */
   const [events, setEvents] = useState<AgendaEvent[] | null>(null)
   const [hojeIso, setHojeIso] = useState<string | null>(null)
-  const [anuncio, setAnuncio] = useState(false)
   useEffect(() => {
     const hoje = new Date()
     setEvents(eventosFuturos(SEMANAS, hoje))
     setHojeIso(
       `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`,
     )
-    setAnuncio(anuncioReinicioAtivo(hoje))
   }, [])
 
   const proximo = (tipo: AgendaEvent['type']) => events?.find((e) => e.type === tipo && !e.restrito)
@@ -85,18 +81,6 @@ export default function Agenda() {
             sábados, 10h, em Curitiba, e o encontro online com o professor J.G. Franklin aos sábados, 9h.
           </p>
 
-          {anuncio && (
-            <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-5 py-3 rounded-2xl bg-brand-red/10 border border-brand-red/30 text-ink-soft">
-              <PartyPopper className="w-5 h-5 text-brand-red" />
-              <strong className="text-ink">
-                {aindaNaoVoltou('online') ? 'Os encontros estão voltando.' : 'Os encontros voltaram.'}
-              </strong>
-              <span>
-                Online a partir de <strong className="text-ink">segunda, {curta(REINICIO.online)}</strong> · IEP
-                Talks a partir de <strong className="text-ink">sábado, {curta(REINICIO.presencial)}</strong>
-              </span>
-            </div>
-          )}
         </div>
       </section>
 

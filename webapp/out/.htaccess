@@ -1,2 +1,18 @@
-# Página de erro em pt-BR (app/not-found.tsx -> 404.html). Copiado pra raiz pelo deploy.sh.
+# Copiado pra raiz pelo deploy.sh (passo 2c: o glob não pega dotfile).
+
+# Página de erro em pt-BR (app/not-found.tsx -> 404.html).
 ErrorDocument 404 /404.html
+
+# Redirecionamentos permanentes (03/12/2026). Antes eram só meta refresh + noindex nas
+# páginas, e o Search Console acusava "Excluída pela tag noindex". As páginas de
+# redirecionamento continuam no app como reserva, caso o servidor ignore este arquivo.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # /planos/ não tem índice (dava 403): a comparação dos planos vive na home.
+  RewriteRule ^planos/?$ /#precos [R=301,L,NE]
+  # Teste grátis "Quero conhecer" removido em 09/11/2026 e fundido na ativação.
+  RewriteRule ^planos/conhecer/?$ /planos/adesao/ [R=301,L]
+  # Subpáginas antigas das landings EN/ES.
+  RewriteRule ^en/(method|schedule)/?$ /en/ [R=301,L]
+  RewriteRule ^es/(metodo|agenda)/?$ /es/ [R=301,L]
+</IfModule>

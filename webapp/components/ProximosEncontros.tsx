@@ -3,11 +3,9 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Video, MapPin, ArrowUpRight, CalendarDays, MessageCircle, PartyPopper } from 'lucide-react'
+import { Video, MapPin, ArrowUpRight, CalendarDays, MessageCircle } from 'lucide-react'
 import {
   CONTATO_IEP_TALKS,
-  REINICIO,
-  anuncioReinicioAtivo,
   encontrosOnlineRecorrentes,
   encontrosPresenciaisRecorrentes,
 } from '@/lib/agenda-events'
@@ -23,7 +21,6 @@ const detalhesPresencial = [
   'Entrada franca, é só chegar',
 ]
 
-const curta = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`
 
 /* As datas vêm dos geradores de lib/agenda-events.ts (os mesmos da /agenda/), que já
    respeitam a data de volta dos encontros (REINICIO). Calculadas no navegador: o site
@@ -32,13 +29,11 @@ const curta = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`
 export default function ProximosEncontros() {
   const [datas, setDatas] = useState<{ iso: string; label: string }[] | null>(null)
   const [proxIep, setProxIep] = useState<string | null>(null)
-  const [anuncio, setAnuncio] = useState(false)
 
   useEffect(() => {
     const hoje = new Date()
     setDatas(encontrosOnlineRecorrentes(3, hoje).map((e) => ({ iso: e.date, label: e.dateLabel })))
     setProxIep(encontrosPresenciaisRecorrentes(1, hoje)[0]?.dateLabel ?? null)
-    setAnuncio(anuncioReinicioAtivo(hoje))
   }, [])
 
   return (
@@ -53,12 +48,6 @@ export default function ProximosEncontros() {
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
-          {anuncio && (
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-red-deep text-white text-sm font-bold mb-5">
-              <PartyPopper className="w-4 h-4" />
-              Estamos voltando! Online a partir de {curta(REINICIO.online)} · IEP Talks a partir de {curta(REINICIO.presencial)}
-            </span>
-          )}
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-ink mb-4">
             Inglês se desenvolve praticando. <span className="brand-red">Venha conversar.</span>
           </h2>

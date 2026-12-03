@@ -40,9 +40,6 @@ export const agendaEvents: AgendaEvent[] = []
  */
 export const REINICIO = { online: '2026-11-16', presencial: '2026-11-21' }
 
-/** Até quando a home anuncia o reinício (faixa no topo + selo "Voltamos"). */
-export const ANUNCIO_REINICIO_ATE = '2026-11-30'
-
 /** Contato do IEP Talks: WhatsApp do Miguel Donizete (IEP · UTFPR). */
 export const CONTATO_IEP_TALKS = {
   nome: 'Miguel',
@@ -55,11 +52,6 @@ export const IEP_ENDERECO = 'Rua Emiliano Perneta, 174 · Centro · Curitiba/PR'
 export const IEP_MAPA =
   'https://www.google.com/maps/search/?api=1&query=' +
   encodeURIComponent('Instituto de Engenharia do Paraná, Rua Emiliano Perneta 174, Curitiba')
-
-/** O anúncio do reinício ainda vale hoje? (calcular no navegador) */
-export function anuncioReinicioAtivo(hoje = new Date()): boolean {
-  return new Date(`${ANUNCIO_REINICIO_ATE}T23:59:59-03:00`) >= hoje
-}
 
 const DIA_MS = 24 * 60 * 60 * 1000
 

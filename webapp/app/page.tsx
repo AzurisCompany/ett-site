@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import HeroSimples from '@/components/HeroSimples'
-import AnuncioReinicio from '@/components/AnuncioReinicio'
 import ProximosEncontros from '@/components/ProximosEncontros'
 import CapturaRapida from '@/components/CapturaRapida'
 import DesafioChamada from '@/components/desafio/DesafioChamada'
@@ -39,8 +38,6 @@ export default function Home() {
       {/* Ordem = as 6 perguntas do visitante (PLANO-REPOSICIONAMENTO-PLATAFORMA-2026-10-31.md §4):
           o que é → o que encontro (ferramentas, encontros, parceiros) → como funciona →
           grátis × pago → para quem promove o inglês → como começo. */}
-      {/* Faixa da volta dos encontros: some sozinha depois de ANUNCIO_REINICIO_ATE (lib/agenda-events.ts). */}
-      <AnuncioReinicio />
       <HeroSimples />
       {/* Desafio de 7 dias: isca gratuita com o Miguel no WhatsApp (09/11/2026). */}
       <DesafioChamada />
