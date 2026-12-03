@@ -90,7 +90,7 @@ export default function BlogLayout({ post, children }: BlogLayoutProps) {
                   className="mt-8 w-full h-auto rounded-2xl border border-surface-line shadow-md"
                 />
               )}
-              <CompartilharPost slug={post.slug} titulo={post.title} className="mt-6" />
+              <CompartilharPost slug={post.slug} titulo={post.title} imagem={post.shareImage} className="mt-6" />
               {post.realizado && (
                 <p
                   role="note"
@@ -109,7 +109,7 @@ export default function BlogLayout({ post, children }: BlogLayoutProps) {
           <div className="container mx-auto px-4 py-12 md:py-16">
             <div className="max-w-3xl mx-auto prose-blog">{children}</div>
             <div className="max-w-3xl mx-auto mt-10 pt-6 border-t border-surface-line">
-              <CompartilharPost slug={post.slug} titulo={post.title} />
+              <CompartilharPost slug={post.slug} titulo={post.title} imagem={post.shareImage} />
             </div>
           </div>
         </article>

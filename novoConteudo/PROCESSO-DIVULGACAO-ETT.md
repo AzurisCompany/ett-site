@@ -45,6 +45,19 @@ Regras do gerador:
 - Sem e-mail por padrão. Se o post virar campanha de e-mail, fazer o `email.html` à parte (§6).
 - Modelo preenchido: `webapp/scripts/kits/blog/grupo-de-conversacao-em-ingles-para-iniciante.mjs`.
 
+**Imagem nos compartilhamentos (aprendido em 03/12/2026).** A prévia com imagem no WhatsApp/LinkedIn/X vem
+das tags `og:*`/`twitter:*` do **post**, não do kit. Pra cada post novo:
+
+- `openGraph.images` **e** `twitter` (card `summary_large_image`, mesma imagem) no `metadata` da página do post
+  — sem o bloco `twitter` o X herda o cartão genérico do `layout.tsx`.
+- Imagem 1200×630 em **JPEG/PNG** (nunca webp) em `public/images/blog/`, e o mesmo caminho em `shareImage`
+  na entrada do post em `lib/blog-posts.ts` (é a que vai anexada no botão **"Enviar com imagem"**).
+- No WhatsApp a prévia é montada pelo aparelho de quem envia, enquanto a mensagem é escrita: pelo link
+  `wa.me` o texto chega pronto e, se a pessoa envia antes do cartão carregar, vai só o link (aconteceu no
+  1º teste). Por isso o post tem **"Enviar com imagem"** (compartilhamento nativo do celular, arte anexada;
+  só aparece onde o navegador compartilha arquivo) e o kit tem o aviso + o Feed 1:1 pra mandar junto.
+- Conferir com `curl -A "WhatsApp/2.24.1 i" <url-do-post> | grep og:image` e abrindo a imagem.
+
 Ordem no fluxo de um post novo: post (`lib/blog-posts.ts` + `app/blog/<slug>/page.tsx`) → kit
 (`npm run kit:blog`) → build → olhar artes → `./deploy.sh` (que agora para se o GitHub estiver à frente).
 

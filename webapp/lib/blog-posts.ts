@@ -20,6 +20,12 @@ export interface BlogPostMeta {
   /** Imagem de topo do post (2:1, ex.: 1600×800 webp), logo abaixo do título. */
   heroImage?: string
   heroImageAlt?: string
+  /**
+   * Imagem de compartilhamento (1200×630, JPEG/PNG — nunca webp): a mesma do og:image do post.
+   * Vai anexada no botão "Enviar com imagem" (compartilhamento nativo do celular). Sem ela,
+   * usa /images/og-ett-2026.png.
+   */
+  shareImage?: string
 }
 
 export const blogPosts: BlogPostMeta[] = [
@@ -36,6 +42,7 @@ export const blogPosts: BlogPostMeta[] = [
     tags: ['grupo de conversação', 'iniciante', 'primeiro encontro', 'conversação em inglês online', 'Daily'],
     cardImage: '/images/blog/primeiro-encontro-card.webp',
     heroImage: '/images/blog/primeiro-encontro-topo.webp',
+    shareImage: '/images/blog/primeiro-encontro-og.jpg',
     heroImageAlt:
       'English Talk Time: seu primeiro encontro de conversação em inglês. Ensaie antes com o Daily do ETT, com cartões de conversa como "Tell me your name and a hobby you love".',
   },

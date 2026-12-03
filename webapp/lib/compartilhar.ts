@@ -11,7 +11,7 @@ export const SITE_URL = 'https://englishtalktime.com.br'
 
 export type Rede = 'whatsapp' | 'linkedin' | 'x' | 'facebook' | 'telegram'
 
-export function urlDoPost(slug: string, rede?: Rede | 'copia') {
+export function urlDoPost(slug: string, rede?: Rede | 'copia' | 'nativo') {
   const base = `${SITE_URL}/blog/${slug}/`
   if (!rede) return base
   const q = new URLSearchParams({ utm_source: rede, utm_medium: 'social', utm_campaign: `blog-${slug}` })

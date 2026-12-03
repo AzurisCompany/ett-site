@@ -52,6 +52,14 @@ geografia = online, Brasil todo; aulas do J.G. **sem preço** (só contato pela 
   espaço que sobra). **Olhar as 5 artes sempre.**
 - Travas: recusa `TODO` na configuração, recusa X > 280 (URL conta 23), post inexistente; cartão do hub não duplica.
 
+## Adendo — imagem no compartilhamento do WhatsApp
+
+No 1º teste o WhatsApp mandou só título + link, sem imagem. As tags do post estavam certas (`og:image`
+1200×630 JPEG, 85 KB, servida em 200 pro robô do WhatsApp/Facebook/X): a prévia é montada pelo aparelho de
+quem envia e, pelo `wa.me`, a mensagem foi enviada antes do cartão carregar. Feito: botão **"Enviar com
+imagem"** (Web Share API com a arte anexada, só onde o navegador compartilha arquivo), campo `shareImage` em
+`BlogPostMeta`, bloco `twitter` no post (o X herdava o cartão genérico do layout) e aviso no kit.
+
 ## Pendências
 
 - 🟡 **3 arquivos da Cherry Top untracked** em `novoConteudo/parceiros/` (`cherrytop-lp-miolo.fonte.html`,

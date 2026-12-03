@@ -324,6 +324,7 @@ const html = `<!doctype html>
     ${share.map(([n, h]) => `<a class="btn" href="${esc(h)}" target="_blank" rel="noopener">Compartilhar no ${n} ↗</a>`).join('\n    ')}
   </div>
   <div class="url"><code id="link">${esc(postUrl('copia'))}</code><button class="btn" data-copy="link">Copiar link</button></div>
+  <div class="nota" style="margin-top:16px"><b>WhatsApp sem imagem?</b> A prévia (imagem + título) é montada pelo aparelho de quem envia, enquanto a mensagem é escrita: espere o cartão aparecer acima do texto antes de enviar. Se enviar antes, vai só o link. Pra garantir a imagem: no celular, use o botão <b>Enviar com imagem</b> do post (anexa a arte), ou baixe o <b>Feed 1:1</b> aqui e mande junto com o texto do WhatsApp.</div>
   <div class="links" style="margin-top:16px">
     <a class="btn ghost" href="${esc(postUrl())}" target="_blank" rel="noopener">O post no blog →</a>
     ${(cfg.links || []).map(([n, h]) => `<a class="btn ghost" href="${esc(h)}" target="_blank" rel="noopener">${esc(n)} →</a>`).join('\n    ')}
