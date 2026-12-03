@@ -2,7 +2,7 @@
 
 Sessão longa: re-leitura, correção do Search Console, **plano de SEO com foco em conversação**
 (3 etapas, todas no ar), **regra de duas pessoas no repo** e **kit de divulgação automático por post do blog**.
-6 deploys, todos conferidos na produção.
+7 deploys, todos conferidos na produção.
 
 ## ⚠️ Duas regras novas (valem pra toda sessão)
 
@@ -25,6 +25,8 @@ Sessão longa: re-leitura, correção do Search Console, **plano de SEO com foco
 | `6bd6366` | **Etapa 3, post 1**: `/blog/grupo-de-conversacao-em-ingles-para-iniciante/` (com FAQPage) + regra de git pull no `CLAUDE.md` e passo 0 no `deploy.sh` |
 | `810703f` | Post 1 ganhou a seção do **Daily** (cartões "Tell me about…" = as perguntas que aparecem nos encontros; demo pública **https://ett-daily.vercel.app/**), 3 telas em `public/images/blog/daily-*.webp`, **imagem de topo** (logo ETT + chamada + telas) e cartão da listagem com a logo. `BlogPostMeta` ganhou `heroImage`/`heroImageAlt` (BlogLayout renderiza) |
 | `99f3264` | **Kit automático por post** (`scripts/kits/build_blog_kit.mjs`, `npm run kit:blog`), **botões de compartilhar em todo post** (`components/blog/CompartilharPost.tsx` + `lib/compartilhar.ts`, UTM `utm_campaign=blog-<slug>`) e o kit do post 1 em `/divulgacao/blog-grupo-de-conversacao-em-ingles-para-iniciante/` |
+| `ed5ef2b` | Este handoff |
+| `baff64b` | Botão **"Enviar com imagem"** (compartilhamento nativo com a arte anexada, só celular), campo `shareImage`, bloco `twitter` no post e aviso de prévia do WhatsApp no kit (ver adendo) |
 
 ## Plano de SEO com foco em conversação
 
@@ -59,6 +61,9 @@ No 1º teste o WhatsApp mandou só título + link, sem imagem. As tags do post e
 quem envia e, pelo `wa.me`, a mensagem foi enviada antes do cartão carregar. Feito: botão **"Enviar com
 imagem"** (Web Share API com a arte anexada, só onde o navegador compartilha arquivo), campo `shareImage` em
 `BlogPostMeta`, bloco `twitter` no post (o X herdava o cartão genérico do layout) e aviso no kit.
+**Teste pendente do Alessandro:** no celular, abrir o post → "Enviar com imagem" → WhatsApp (a arte deve ir
+anexada). No computador, esperar o cartão da prévia antes de enviar. Se algum iPhone abrir o WhatsApp sem a
+arte, pedir print + modelo do aparelho.
 
 ## Pendências
 
