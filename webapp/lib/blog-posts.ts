@@ -21,6 +21,18 @@ export interface BlogPostMeta {
 
 export const blogPosts: BlogPostMeta[] = [
   {
+    slug: 'grupo-de-conversacao-em-ingles-para-iniciante',
+    title: 'Grupo de Conversação em Inglês para Iniciante: Como É o Primeiro Encontro',
+    description:
+      'Vai entrar num grupo de conversação em inglês pela primeira vez? Veja o que precisa antes, como o encontro funciona do começo ao fim, frases pra quando travar e o que fazer depois. Online, gratuito e em grupos de 3 a 8 pessoas.',
+    excerpt:
+      'O medo do primeiro encontro costuma ser maior que o encontro. Aqui está, passo a passo, o que acontece numa conversação em grupo do ETT, o que levar e as frases que salvam quando a palavra some.',
+    date: '2026-12-03',
+    readMinutes: 6,
+    category: 'Conversação',
+    tags: ['grupo de conversação', 'iniciante', 'primeiro encontro', 'conversação em inglês online'],
+  },
+  {
     slug: 'iep-talks-conversacao-ingles-engenharia',
     title:
       'IEP Talks: conversação em inglês com foco em engenharia, todo sábado no Instituto de Engenharia do Paraná',

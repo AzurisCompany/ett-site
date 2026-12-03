@@ -20,6 +20,25 @@ if [[ ! -d webapp ]] || [[ ! -d .git ]]; then
 fi
 
 # -------------------------------------------------------------------
+# 0. ESTÁ NA ÚLTIMA VERSÃO? (desde 03/12/2026: duas pessoas trabalham no repo)
+#    Se o origin/main tiver commit que este clone não tem, para aqui: o build
+#    sairia sem o trabalho da outra pessoa e o push seria recusado no meio.
+# -------------------------------------------------------------------
+BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+if [[ "$BRANCH" != "main" ]]; then
+  echo "Erro: deploy roda no main (branch atual: $BRANCH)." >&2
+  exit 1
+fi
+git fetch -q origin main
+ATRAS="$(git rev-list --count HEAD..origin/main)"
+if [[ "$ATRAS" != "0" ]]; then
+  echo "Erro: o GitHub tem $ATRAS commit(s) que este clone não tem:" >&2
+  git log --oneline HEAD..origin/main >&2
+  echo "Rode 'git pull --rebase' (ou 'git pull --ff-only' sem mudança local), confira e rode o deploy de novo." >&2
+  exit 1
+fi
+
+# -------------------------------------------------------------------
 # 1. BUILD
 # -------------------------------------------------------------------
 echo "==> [1/4] Build do Next.js..."

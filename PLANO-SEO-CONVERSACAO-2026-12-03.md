@@ -7,7 +7,8 @@ atrair quem busca prática grátis e passar a **converter** quem chega pelo Goog
 
 - ✅ Etapa 1 no ar em 03/12/2026 (`657f278`).
 - ✅ Etapa 2 no ar em 03/12/2026: `/aula-de-conversacao-em-ingles/` (sitemap, rodapé "Aula de conversação" e link no bloco Próximo passo).
-- ⏳ Etapa 3: posts do blog.
+- ✅ Etapa 3, post 1 no ar em 03/12/2026: `/blog/grupo-de-conversacao-em-ingles-para-iniciante/`.
+- ⏳ Etapa 3, post 2 ("conversar com nativo"): depois do 1º encontro do J.G. (sáb 05/12).
 
 ## Decisões
 

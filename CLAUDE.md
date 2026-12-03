@@ -2,6 +2,19 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## ⚠️ Duas pessoas no repo: sempre baixar a última versão antes de mexer (03/12/2026)
+
+Desde 03/12/2026 duas pessoas (e as sessões do Claude delas) trabalham neste repo ao mesmo tempo.
+Regra do Alessandro: **antes de começar qualquer alteração, baixar a última versão do GitHub.**
+
+- No início da sessão e **antes de cada nova tarefa**: `git fetch origin && git status`. Se o `main` local estiver
+  atrás, `git pull --ff-only` (ou `git pull --rebase` se já houver mudança local).
+- **Antes de cada deploy**, de novo: o trabalho da outra pessoa pode ter entrado enquanto você editava.
+  O `deploy.sh` confere isso sozinho (passo 0) e **para** se o `origin/main` tiver commit que o clone não tem.
+- Nunca `git push --force` no `main`. Se o push for recusado, `git pull --rebase`, rodar o build de novo e repetir.
+- Arquivo untracked que não é desta sessão pode ser da outra pessoa: não comitar sem perguntar (ver Deploy).
+- Em 03/12 isto já aconteceu: a cópia local estava 6 commits atrás (posts e imersões publicados por outra sessão de 24/11 a 02/12, sem handoff).
+
 ## Production URL
 
 **https://englishtalktime.com.br**
@@ -130,7 +143,7 @@ Atalhos a evitar / pontos a observar:
 - **⚠️ Arquivo solto num diretório espelhado da raiz é APAGADO pelo deploy.** Os diretórios que o export gera (`images/`, `divulgacao/`, `agenda/` etc.) são recriados do zero a partir de `webapp/out/`: coisa colocada à mão **dentro deles** some no `./deploy.sh` seguinte (2026-07-26, banner de e-mail perdido). Asset que **eu** crio vai sempre em `webapp/public/<caminho>/`.
 - **🚫 NÃO mover, renomear, editar nem apagar pasta/arquivo que o Alessandro colocou** (regra dele, 10/10/2026: *"não quero que nenhuma sessão do Claude altere diretório que não está no próprio contexto"* — outras sessões, como a do site do DSSBR, usam as mesmas pastas). Ele acessa o repo pelo Windows (`C:\WSL\home\` → `/home/binhara/`) e solta material na raiz (ex.: `lancamento/`, `miguel.jpg`). Material dele é **só leitura**: pra usar no site, gerar uma **cópia derivada** em `webapp/public/...` e deixar o original onde está — inclusive os `:Zone.Identifier`. A regra antiga ("mover pra `webapp/public/` antes de deployar") **foi revogada** depois que uma pasta dele foi movida sem pedir.
 - **`git add -A` publica o que ele soltou na raiz.** Antes do `./deploy.sh`, olhar o `git status`: se tiver arquivo/pasta untracked que não é desta sessão, **perguntar** (publicar junto? deixar fora do commit?) — nunca mover por conta. Em 10/10 o `miguel.jpg` foi ao ar assim, sem ninguém decidir.
-- **Não checa branch.** Por convenção, deploy roda em `main`. Confira `git rev-parse --abbrev-ref HEAD` antes.
+- **Checa branch e atraso (desde 03/12/2026).** O passo 0 recusa rodar fora do `main` e para se o `origin/main` tiver commit que o clone não tem.
 - **Não roda `npm install` automaticamente.** Se mudou `package.json` ou é o primeiro deploy na máquina, rode `cd webapp && npm install` antes.
 - **Não espera nem confere a publicação.** O Auto Deployment do Hostinger cuida do pull, mas o script termina no push: quem quiser certeza confere o `last-modified` da produção ~2 min depois.
 
@@ -138,7 +151,7 @@ Atalhos a evitar / pontos a observar:
 
 - **Next.js App Router** com `output: 'export'` (`webapp/next.config.mjs`) — site totalmente estático. Sem API routes, sem server actions, sem ISR. `images.unoptimized: true` é obrigatório para o export.
 - `trailingSlash: true` — todas as rotas terminam em `/` (necessário para servir `pasta/index.html` no hosting).
-- **Rotas atuais:** `/` (home), `/detalhes/` (programa completo), `/agenda/`, `/planos/conhecer|adesao|dedicacao|aceleracao/` (**não existe índice em `/planos/`** nem `/planos/checkout/` — a comparação foi removida em 01/08 e vive na seção `#precos` da home; o checkout é externo), `/ff/` (Fórmula Fluente), `/conversacao/`, `/curitiba/`, `/online/`, `/imersoes/` (+ `/curitiba/`, `/belo-horizonte/`, `/florida/`), `/blog/` (+ posts e `/blog/indicacoes/<slug>/`), `/ferramentas/` (+ `/ferramentas/<id>/`, uma por ferramenta do Player), `/parceiros/` (+ `/parceiros/<slug>/`, um por professor parceiro), `/politica-privacidade/`, `/termos-uso/`, `/en/` e `/es/` (landings i18n com subrotas próprias). Cada rota é um `app/<rota>/page.tsx` que monta `Navbar` + componentes de seção + `Footer`.
+- **Rotas atuais:** `/` (home), `/detalhes/` (programa completo), `/agenda/`, `/planos/conhecer|adesao|dedicacao|aceleracao/` (**não existe índice em `/planos/`** nem `/planos/checkout/` — a comparação foi removida em 01/08 e vive na seção `#precos` da home; o checkout é externo), `/ff/` (Fórmula Fluente), `/conversacao/`, `/curitiba/`, `/online/`, `/aula-de-conversacao-em-ingles/` (comparação dos formatos, plano de SEO de 03/12/2026), `/imersoes/` (+ `/curitiba/`, `/belo-horizonte/`, `/florida/`), `/blog/` (+ posts e `/blog/indicacoes/<slug>/`), `/ferramentas/` (+ `/ferramentas/<id>/`, uma por ferramenta do Player), `/parceiros/` (+ `/parceiros/<slug>/`, um por professor parceiro), `/politica-privacidade/`, `/termos-uso/`, `/en/` e `/es/` (landings i18n com subrotas próprias). Cada rota é um `app/<rota>/page.tsx` que monta `Navbar` + componentes de seção + `Footer`.
 - **Home (`webapp/app/page.tsx`)** — seções, nesta ordem (reposicionamento de 31/10/2026, no ar — ver `CONTEXTO-SESSAO-2026-10-31.md`): `HeroSimples` (plataforma, 3 CTAs e, desde 10/11/2026, o **vídeo institucional no lugar da tela do Player**: corte de 92 s do vídeo da estreia, sem o trecho do DSSBR — MP4 em `public/videos/`; abre tocando **mudo** (navegador não permite autoplay com som) com botão "Ativar som" que reinicia com áudio; parado pra quem pede menos movimento; original em `D:\2026\31-videoETT\renders\`, só leitura — a seção `VideoInstitucional` abaixo do hero foi apagada), `TresPilares`, `FerramentasResumo` (catálogo do Player, com a tela de cada ferramenta — `telaFerramenta` em `lib/ferramentas.ts`, cópias das telas do vídeo), `ProximosEncontros` + `ComoE` + `CapturaRapida`, `ParceirosFaixa` (por categoria), `ComoFunciona`, `Precos` (grátis × pago em 4 blocos + 4 cartões), `FAQ` (curta), `ParaEducadores`, `LeadForm`, + ponte pra `/detalhes/`. Adicionar seção = criar componente e importar em `page.tsx`.
 - **Desafio de 7 dias (09/11/2026) — isca gratuita de lead.** Página `/desafio/` + faixa na home (`components/desafio/`), dados em `lib/desafio.ts`. A pessoa chama o **Miguel no WhatsApp** (`WHATSAPP_MIGUEL`, mensagem pronta), testa **uma ferramenta do Player por dia, à escolha dela**, participa do encontro de conversação e responde um **feedback**. Roteiro de mensagens do Miguel em `novoConteudo/desafio-7-dias/ROTEIRO-MIGUEL.md`. O **botão flutuante do WhatsApp** do site inteiro também é o do Miguel desde 09/11 (antes 5541998003687). Ativação só aparece depois do feedback, sem pressão.
 - **Página 404 em pt-BR:** `app/not-found.tsx` + `webapp/public/.htaccess` (`ErrorDocument 404 /404.html`); o `deploy.sh` copia o `.htaccess` pra raiz (passo 2c — o glob não pega dotfile).
